@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Ticket Sale</title>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+</head>
+
+<body>
+
+<h1>Buy Tickets</h1>
+
+<input id="name" placeholder="Name">
+<input id="phone" placeholder="Phone">
+
+<input id="qty" type="number" value="1">
+
+<button onclick="buy()">Pay</button>
+
+<div id="ticket"></div>
+
+<script>
+
+async function buy(){
+
+let name=document.getElementById("name").value
+let phone=document.getElementById("phone").value
+let qty=document.getElementById("qty").value
+
+let order=await fetch("/create-order",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({qty})
+})
+
+order=await order.json()
+
+var options={
+
+key:"RAZORPAY_KEY",
+amount:order.amount,
+order_id:order.id,
+
+handler:async function(response){
+
+let verify=await fetch("/verify-payment",{
+method:"POST",
+headers:{"Content-Type":"application/json"},
+body:JSON.stringify({
+name,
+phone,
+qty,
+paymentId:response.razorpay_payment_id
+})
+})
+
+let data=await verify.json()
+
+let link=document.createElement("a")
+
+link.href=data.qr
+link.download="ticket.png"
+
+link.innerText="Download QR Ticket"
+
+document.getElementById("ticket").innerHTML=
+"Ticket Numbers: "+data.serials.join(",")
+
+document.getElementById("ticket").appendChild(link)
+
+}
+
+}
+
+var rzp=new Razorpay(options)
+rzp.open()
+
+}
+
+</script>
+
+</body>
+
+</html>

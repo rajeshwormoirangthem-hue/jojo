@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Admin Dashboard</title>
+
+<link rel="stylesheet" href="dashboard.css">
+
+</head>
+
+<body>
+
+<h1>Ticket Admin Panel</h1>
+
+<div class="card">
+
+<h2>Total Sold</h2>
+
+<h3 id="sold">0</h3>
+
+</div>
+
+<button onclick="load()">Refresh</button>
+
+<script>
+
+async function load(){
+
+let res=await fetch("/sold")
+
+let data=await res.json()
+
+document.getElementById("sold").innerText=data.sold
+
+}
+
+load()
+
+</script>
+
+</body>
+
+</html>

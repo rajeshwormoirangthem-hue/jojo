@@ -1,0 +1,11 @@
+ticket-system
+│
+├ server.js
+├ package.json
+│
+├ public
+│   ├ index.html
+│   ├ admin.html
+│   ├ dashboard.css
+│
+└ firebase.js
